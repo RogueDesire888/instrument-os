@@ -1,0 +1,1931 @@
+:root {
+  --bg: #070812;
+  --panel: #101322;
+  --panel-soft: #15192b;
+  --panel-bright: #1d2340;
+  --text: #f7f7ff;
+  --muted: #a7acc4;
+  --line: rgba(255, 255, 255, 0.1);
+  --accent: #8cffd2;
+  --accent-2: #9db4ff;
+  --danger: #ff8c8c;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(140, 255, 210, 0.12), transparent 36rem),
+    radial-gradient(circle at top right, rgba(157, 180, 255, 0.14), transparent 32rem),
+    var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+.appShell {
+  min-height: 100vh;
+}
+
+main {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 80px;
+}
+
+.topNav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(16, 19, 34, 0.72);
+  backdrop-filter: blur(18px);
+  position: sticky;
+  top: 12px;
+  z-index: 10;
+}
+
+.topNav a {
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 999px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.topNav a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
+.hero,
+.pathHero,
+.xrayHero {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+  padding: 42px 0 28px;
+}
+
+.pathHero {
+  grid-template-columns: 1fr;
+  max-width: 880px;
+}
+
+.heroText,
+.heroStats,
+.card,
+.pathHero,
+.xrayHero,
+.warningCallout {
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: linear-gradient(180deg, rgba(21, 25, 43, 0.88), rgba(11, 13, 25, 0.92));
+  box-shadow: var(--shadow);
+}
+
+.heroText,
+.pathHero,
+.xrayHeroText {
+  padding: clamp(28px, 5vw, 56px);
+}
+
+.heroStats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 20px;
+}
+
+.xrayHero {
+  margin: 24px 0 18px;
+  align-items: stretch;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(140, 255, 210, 0.12), transparent 42%),
+    linear-gradient(225deg, rgba(255, 203, 107, 0.12), transparent 48%),
+    linear-gradient(180deg, rgba(21, 25, 43, 0.92), rgba(8, 10, 19, 0.96));
+}
+
+.xrayHeroStats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: clamp(18px, 3vw, 28px);
+  border-left: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.masteryCallout,
+.warningCallout {
+  border-color: rgba(255, 203, 107, 0.35);
+  background:
+    linear-gradient(135deg, rgba(255, 203, 107, 0.16), rgba(140, 255, 210, 0.08)),
+    rgba(255, 255, 255, 0.045);
+}
+
+.masteryCallout {
+  margin-top: 28px;
+  padding: 18px;
+  border: 1px solid rgba(255, 203, 107, 0.35);
+  border-radius: 22px;
+}
+
+.masteryCallout span,
+.warningCallout strong,
+.conceptList dt {
+  color: #ffcb6b;
+  font-weight: 900;
+}
+
+.masteryCallout strong {
+  display: block;
+  margin: 6px 0;
+  font-size: clamp(1.2rem, 2.5vw, 1.75rem);
+}
+
+.masteryCallout p,
+.warningCallout p {
+  margin-bottom: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.warningCallout {
+  margin-bottom: 20px;
+  padding: 18px 20px;
+  border-radius: 22px;
+}
+
+.xrayGrid {
+  margin-top: 20px;
+}
+
+.xraySideRail .progressCard {
+  position: static;
+}
+
+.djHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.75fr);
+  gap: 24px;
+  align-items: stretch;
+  margin: 24px 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background:
+    linear-gradient(135deg, rgba(140, 255, 210, 0.13), transparent 42%),
+    linear-gradient(225deg, rgba(157, 180, 255, 0.13), transparent 50%),
+    linear-gradient(180deg, rgba(21, 25, 43, 0.92), rgba(8, 10, 19, 0.96));
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.djHeroText {
+  padding: clamp(28px, 5vw, 56px);
+}
+
+.djGrid {
+  margin-top: 20px;
+}
+
+.djSideRail {
+  display: grid;
+  gap: 20px;
+}
+
+.djSideRail .card {
+  margin-bottom: 0;
+}
+
+.cueTrainingList,
+.phraseGrid,
+.mixerSliderGrid {
+  display: grid;
+  gap: 12px;
+}
+
+.cueTrainingCard,
+.phraseCard,
+.completionCallout {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.045);
+  padding: 14px;
+}
+
+.cueTrainingHeader {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.cueTrainingHeader span,
+.phraseCard small,
+.phraseCard em {
+  display: block;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-style: normal;
+}
+
+.cueTrainingCard p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.cueTrainingCard .secondaryButton,
+.recipeList + .primaryButton {
+  width: 100%;
+}
+
+.phraseGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 16px;
+}
+
+.phraseCard {
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+
+.phraseCard span {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.phraseCard strong {
+  display: block;
+  margin: 7px 0;
+}
+
+.phraseCard:hover,
+.phraseCard.active,
+.cueTrainingCard:hover {
+  border-color: rgba(140, 255, 210, 0.45);
+  background: rgba(140, 255, 210, 0.08);
+}
+
+.recipeList {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding-left: 22px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.virtualMixerCard {
+  display: grid;
+  gap: 14px;
+}
+
+.virtualMixerDecks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.virtualMixerDecks .jog {
+  width: 86px;
+  height: 86px;
+  border-width: 10px;
+}
+
+.mixerSlider {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(120px, 1fr) 48px;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+  padding: 12px;
+}
+
+.mixerSlider span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.mixerSlider input {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.mixerControlRow {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 8px;
+}
+
+.mixerControlRow button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.mixerControlRow button:hover {
+  border-color: rgba(140, 255, 210, 0.45);
+  background: rgba(140, 255, 210, 0.08);
+}
+
+.mixerSlider strong {
+  text-align: right;
+}
+
+.completionCallout {
+  margin-top: 16px;
+  border-color: rgba(140, 255, 210, 0.45);
+  background:
+    linear-gradient(135deg, rgba(140, 255, 210, 0.14), rgba(157, 180, 255, 0.1)),
+    rgba(255, 255, 255, 0.045);
+}
+
+.completionCallout p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.produceHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.75fr);
+  gap: 24px;
+  align-items: stretch;
+  margin: 24px 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background:
+    linear-gradient(135deg, rgba(255, 203, 107, 0.13), transparent 42%),
+    linear-gradient(225deg, rgba(140, 255, 210, 0.12), transparent 50%),
+    linear-gradient(180deg, rgba(21, 25, 43, 0.92), rgba(8, 10, 19, 0.96));
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.produceHeroText {
+  padding: clamp(28px, 5vw, 56px);
+}
+
+.produceGrid {
+  margin-top: 20px;
+}
+
+.produceSideRail {
+  display: grid;
+  gap: 20px;
+}
+
+.produceSideRail .card {
+  margin-bottom: 0;
+}
+
+.miniDawArrangementCard {
+  display: grid;
+  gap: 16px;
+}
+
+.miniDawScroll {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.miniDawGrid {
+  display: grid;
+  gap: 8px;
+  min-width: 980px;
+}
+
+.miniDawCorner,
+.miniDawLaneName,
+.miniDawHeader,
+.miniDawBlock {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text);
+  padding: 12px;
+}
+
+.miniDawCorner,
+.miniDawLaneName {
+  color: var(--muted);
+  font-weight: 900;
+}
+
+.miniDawHeader,
+.miniDawBlock {
+  cursor: pointer;
+  text-align: left;
+}
+
+.miniDawHeader strong,
+.miniDawHeader span {
+  display: block;
+}
+
+.miniDawHeader span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin-top: 5px;
+}
+
+.miniDawBlock {
+  min-height: 56px;
+  font-weight: 800;
+}
+
+.miniDawBlock.current,
+.miniDawHeader.current,
+.miniDawBlock:hover,
+.miniDawHeader:hover {
+  border-color: rgba(140, 255, 210, 0.45);
+  background: rgba(140, 255, 210, 0.08);
+}
+
+.miniDawBlock.status-active {
+  color: var(--accent);
+}
+
+.miniDawBlock.status-reduced {
+  color: var(--danger);
+  background: rgba(255, 140, 140, 0.07);
+}
+
+.miniDawBlock.status-building {
+  color: #ffcb6b;
+}
+
+.miniDawBlock.status-returning {
+  color: var(--accent);
+}
+
+.miniDawBlock.status-transitioning {
+  color: var(--accent-2);
+}
+
+.miniDawBlock.status-ending {
+  opacity: 0.76;
+}
+
+.productionSectionGrid,
+.layerList,
+.energyLessonList {
+  display: grid;
+  gap: 12px;
+}
+
+.productionSectionCard,
+.layerCard,
+.energyLessonItem {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.045);
+  padding: 14px;
+}
+
+.productionSectionCard.active,
+.productionSectionCard:hover,
+.layerCard.solo,
+.energyLessonItem.active,
+.energyLessonItem:hover {
+  border-color: rgba(140, 255, 210, 0.45);
+  background: rgba(140, 255, 210, 0.08);
+}
+
+.sectionCardTop,
+.layerCardHeader {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.sectionCardTop span,
+.layerCard p,
+.productionSectionCard p {
+  color: var(--muted);
+}
+
+.productionSectionCard .secondaryButton {
+  width: 100%;
+}
+
+.layerControls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.layerCard:not(.enabled) {
+  opacity: 0.68;
+}
+
+.inlineWarning {
+  display: block;
+  box-shadow: none;
+  margin: 18px 0 0;
+}
+
+.energyLessonItem {
+  width: 100%;
+  color: var(--text);
+  cursor: pointer;
+  display: grid;
+  gap: 8px;
+  text-align: left;
+}
+
+.energyLessonItem span {
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.energyLessonItem strong {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.energyLessonRail {
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.energyLessonRail div {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.theoryHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.75fr);
+  gap: 24px;
+  align-items: stretch;
+  margin: 24px 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background:
+    linear-gradient(135deg, rgba(157, 180, 255, 0.14), transparent 42%),
+    linear-gradient(225deg, rgba(255, 203, 107, 0.1), transparent 50%),
+    linear-gradient(180deg, rgba(21, 25, 43, 0.92), rgba(8, 10, 19, 0.96));
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.theoryHeroText {
+  padding: clamp(28px, 5vw, 56px);
+}
+
+.playHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.75fr);
+  gap: 24px;
+  align-items: stretch;
+  margin: 24px 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background:
+    linear-gradient(135deg, rgba(140, 255, 210, 0.13), transparent 42%),
+    linear-gradient(225deg, rgba(255, 203, 107, 0.11), transparent 50%),
+    linear-gradient(180deg, rgba(21, 25, 43, 0.92), rgba(8, 10, 19, 0.96));
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.playHeroText {
+  padding: clamp(28px, 5vw, 56px);
+}
+
+.playGrid {
+  margin-top: 20px;
+}
+
+.playSideRail {
+  display: grid;
+  gap: 20px;
+}
+
+.playSideRail .card {
+  margin-bottom: 0;
+}
+
+.musicianMapGrid,
+.pulseStatsGrid,
+.rhythmPatternGrid,
+.instrumentPreviewGrid,
+.futureUnlockGrid,
+.performanceRecipeList {
+  display: grid;
+  gap: 12px;
+}
+
+.musicianMapGrid,
+.pulseStatsGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mapMetric,
+.rhythmPatternCard,
+.instrumentPreviewCard,
+.performanceStep {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.045);
+  padding: 14px;
+}
+
+.mapMetric {
+  display: grid;
+  gap: 5px;
+}
+
+.mapMetric span,
+.pulseFeedback span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.mapMetric strong {
+  font-size: 1.24rem;
+}
+
+.playPhraseCard em {
+  min-height: 58px;
+  line-height: 1.42;
+}
+
+.pulseTrainerCard {
+  display: grid;
+  gap: 14px;
+}
+
+.pulseTapButton {
+  width: 100%;
+  min-height: 56px;
+  font-size: 1.08rem;
+}
+
+.pulseFeedback {
+  border: 1px solid rgba(255, 203, 107, 0.35);
+  border-radius: 18px;
+  background: rgba(255, 203, 107, 0.08);
+  padding: 14px;
+}
+
+.pulseFeedback strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 1.2rem;
+}
+
+.pulseFeedback.onTime {
+  border-color: rgba(140, 255, 210, 0.45);
+  background: rgba(140, 255, 210, 0.08);
+}
+
+.rhythmPatternGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.rhythmPatternCard,
+.instrumentPreviewCard,
+.performanceStep {
+  color: var(--text);
+}
+
+.rhythmPatternCard p,
+.instrumentPreviewCard p,
+.performanceStep p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.rhythmPatternCard.active,
+.rhythmPatternCard:hover,
+.instrumentPreviewCard:hover,
+.performanceStep:hover {
+  border-color: rgba(140, 255, 210, 0.45);
+  background: rgba(140, 255, 210, 0.08);
+}
+
+.rhythmPatternCard .secondaryButton {
+  width: 100%;
+}
+
+.rhythmRows {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.24);
+  color: var(--accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.9rem;
+  padding: 12px;
+  white-space: pre;
+}
+
+.inlineNote {
+  border: 1px solid rgba(255, 203, 107, 0.3);
+  border-radius: 16px;
+  background: rgba(255, 203, 107, 0.08);
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 16px 0 0;
+  padding: 12px;
+}
+
+.instrumentPreviewGrid {
+  grid-template-columns: 1fr;
+}
+
+.futureUnlockGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.futureUnlockGrid span {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.055);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 900;
+  padding: 10px 12px;
+  text-transform: uppercase;
+}
+
+.performanceStep {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+}
+
+.performanceStep .secondaryButton {
+  min-width: 150px;
+}
+
+.improvHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.75fr);
+  gap: 24px;
+  align-items: stretch;
+  margin: 24px 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background:
+    linear-gradient(135deg, rgba(157, 180, 255, 0.14), transparent 42%),
+    linear-gradient(225deg, rgba(140, 255, 210, 0.12), transparent 50%),
+    linear-gradient(180deg, rgba(21, 25, 43, 0.92), rgba(8, 10, 19, 0.96));
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.improvHeroText {
+  padding: clamp(28px, 5vw, 56px);
+}
+
+.improvGrid {
+  margin-top: 20px;
+}
+
+.improvSideRail {
+  display: grid;
+  gap: 20px;
+}
+
+.improvSideRail .card {
+  margin-bottom: 0;
+}
+
+.motifBuilderCard,
+.callResponseGrid,
+.improvRuleGrid,
+.motifReadout,
+.motifControls {
+  display: grid;
+  gap: 12px;
+}
+
+.motifGrid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.motifCell {
+  display: grid;
+  gap: 8px;
+  min-height: 82px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text);
+  cursor: pointer;
+  padding: 12px 8px;
+  place-items: center;
+}
+
+.motifCell span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.motifCell strong {
+  font-size: 1.55rem;
+}
+
+.motifCell.active,
+.motifCell:hover {
+  border-color: rgba(140, 255, 210, 0.45);
+  background: rgba(140, 255, 210, 0.1);
+}
+
+.motifReadout {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.motifReadout div,
+.callResponseCard,
+.improvRuleCard {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text);
+  padding: 14px;
+}
+
+.motifReadout span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 900;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.motifReadout strong {
+  overflow-wrap: anywhere;
+}
+
+.motifControls {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.motifControls .primaryButton,
+.motifControls .secondaryButton,
+.callResponseCard .secondaryButton {
+  width: 100%;
+}
+
+.callResponseGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.improvRuleGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.callResponseCard p,
+.improvRuleCard p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.callResponseCard:hover,
+.improvRuleCard:hover {
+  border-color: rgba(140, 255, 210, 0.45);
+  background: rgba(140, 255, 210, 0.08);
+}
+
+.improvPhraseCard em {
+  min-height: 58px;
+  line-height: 1.42;
+}
+
+.dashboardHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.75fr);
+  gap: 24px;
+  align-items: stretch;
+  margin: 24px 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background:
+    linear-gradient(135deg, rgba(140, 255, 210, 0.14), transparent 42%),
+    linear-gradient(225deg, rgba(157, 180, 255, 0.14), transparent 50%),
+    linear-gradient(180deg, rgba(21, 25, 43, 0.92), rgba(8, 10, 19, 0.96));
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.dashboardHeroText {
+  min-width: 0;
+  padding: clamp(28px, 5vw, 56px);
+}
+
+.dashboardResetHelper {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.dashboardGrid {
+  margin-top: 20px;
+}
+
+.dashboardSideRail {
+  display: grid;
+  gap: 20px;
+}
+
+.dashboardSideRail .card {
+  margin-bottom: 0;
+}
+
+.dashboardProgressRail,
+.dashboardMiniRail {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.dashboardProgressRail {
+  height: 18px;
+  margin-bottom: 14px;
+}
+
+.dashboardProgressFill,
+.dashboardMiniRail div {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.dashboardPathGrid,
+.masteryMomentGrid {
+  display: grid;
+  gap: 12px;
+}
+
+.dashboardPathGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.masteryMomentGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dashboardPathCard,
+.masteryMomentCard {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text);
+  padding: 14px;
+}
+
+.dashboardPathCard:hover,
+.masteryMomentCard:hover {
+  border-color: rgba(140, 255, 210, 0.45);
+  background: rgba(140, 255, 210, 0.08);
+}
+
+.dashboardPathCard p,
+.masteryMomentCard p {
+  color: var(--muted);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.dashboardPathCard .secondaryButton,
+.recommendationCard .primaryButton {
+  width: 100%;
+}
+
+.dashboardMiniRail {
+  height: 10px;
+  margin: 12px 0;
+}
+
+.masteryMomentCard span {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.masteryMomentCard.status-complete {
+  border-color: rgba(140, 255, 210, 0.45);
+  background: rgba(140, 255, 210, 0.08);
+}
+
+.masteryMomentCard.status-in-progress {
+  border-color: rgba(255, 203, 107, 0.35);
+  background: rgba(255, 203, 107, 0.08);
+}
+
+.theoryGrid {
+  margin-top: 20px;
+}
+
+.theorySideRail {
+  display: grid;
+  gap: 20px;
+}
+
+.theorySideRail .card {
+  margin-bottom: 0;
+}
+
+.theoryFormGrid,
+.theoryTermGrid,
+.quizStack,
+.quizOptions,
+.futureUnlockList,
+.tensionFlow {
+  display: grid;
+  gap: 12px;
+}
+
+.theoryFormCard,
+.theoryTermCard,
+.quizQuestion,
+.tensionFlow button {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text);
+  padding: 14px;
+}
+
+.theoryFormCard.active,
+.theoryFormCard:hover,
+.tensionFlow button:hover,
+.quizOptions button:hover,
+.quizOptions button.active {
+  border-color: rgba(140, 255, 210, 0.45);
+  background: rgba(140, 255, 210, 0.08);
+}
+
+.theoryFormCard p,
+.theoryTermCard p,
+.quizQuestion p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.theoryFormCard .secondaryButton {
+  width: 100%;
+}
+
+.tensionFlow {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.tensionFlow button {
+  cursor: pointer;
+  min-height: 124px;
+  text-align: left;
+}
+
+.tensionFlow span,
+.futureUnlockList span {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.tensionFlow strong {
+  display: block;
+  margin-top: 8px;
+  line-height: 1.35;
+}
+
+.theoryTermGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.futureUnlockList {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.futureUnlockList span {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.055);
+  padding: 10px 12px;
+}
+
+.quizQuestion {
+  display: grid;
+  gap: 12px;
+}
+
+.quizOptions {
+  grid-template-columns: 1fr;
+}
+
+.quizOptions button {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.055);
+  color: var(--text);
+  cursor: pointer;
+  padding: 12px;
+  text-align: left;
+}
+
+.quizFeedback {
+  border: 1px solid rgba(255, 203, 107, 0.35);
+  border-radius: 16px;
+  background: rgba(255, 203, 107, 0.08);
+  margin: 0;
+  padding: 12px;
+}
+
+.quizFeedback.correct {
+  border-color: rgba(140, 255, 210, 0.45);
+  background: rgba(140, 255, 210, 0.08);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(3rem, 8vw, 6.8rem);
+  line-height: 0.9;
+  letter-spacing: 0;
+  margin-bottom: 18px;
+}
+
+.pathHero h1 {
+  font-size: clamp(2.7rem, 6vw, 5.2rem);
+}
+
+h2 {
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  letter-spacing: 0;
+  margin-bottom: 8px;
+}
+
+h3 {
+  font-size: 1.12rem;
+  letter-spacing: 0;
+  margin-bottom: 8px;
+}
+
+.heroLead,
+.pathHero p {
+  color: var(--muted);
+  font-size: clamp(1.02rem, 2vw, 1.25rem);
+  line-height: 1.6;
+  max-width: 740px;
+}
+
+.heroActions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.compactActions {
+  margin-top: 20px;
+}
+
+.primaryButton,
+.secondaryButton {
+  min-width: 0;
+  max-width: 100%;
+  border: 0;
+  border-radius: 999px;
+  padding: 13px 18px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+}
+
+.primaryButton {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #09111b;
+}
+
+.secondaryButton {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.statPill {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid var(--line);
+}
+
+.statPill span,
+.statPill small,
+.mutedText,
+.durationLabel,
+.timelineItem p,
+.cueItem p,
+.pathCard p,
+.lessonStep p {
+  color: var(--muted);
+}
+
+.statPill strong {
+  font-size: 1.45rem;
+  overflow-wrap: anywhere;
+}
+
+.gridTwo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.card {
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.cardHeader {
+  margin-bottom: 18px;
+}
+
+.splitHeader {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.nowReadout,
+.progressScore,
+.tinyBadge,
+.miniMeta span {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  padding: 10px 12px;
+}
+
+.nowReadout {
+  display: grid;
+  gap: 3px;
+  min-width: 120px;
+  text-align: right;
+}
+
+.nowReadout span {
+  color: var(--muted);
+}
+
+.transportRow {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.progressRail,
+.timelineRail {
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.progressFill,
+.timelineFill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.waveformFrame {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+}
+
+.waveformFrame img {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+}
+
+.sectionJumpGrid,
+.pathGrid,
+.featureGrid,
+.termGrid,
+.roadmapGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.sectionJumpGrid button,
+.pathCard,
+.featureCard,
+.termCard,
+.roadmapCard {
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.055);
+  color: var(--text);
+  padding: 16px;
+}
+
+.sectionJumpGrid button,
+.pathCard {
+  cursor: pointer;
+}
+
+.featureCard,
+.termCard,
+.roadmapCard {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.sectionJumpGrid button:hover,
+.sectionJumpGrid button.active,
+.pathCard:hover,
+.learningPathCard:hover,
+.checkItem:hover,
+.cueButton:hover,
+.cueButton.active,
+.timelineButton:hover,
+.timelineButton.active {
+  border-color: rgba(140, 255, 210, 0.45);
+  background: rgba(140, 255, 210, 0.08);
+}
+
+.sectionJumpGrid span,
+.pathCard span,
+.cueItem span,
+.timelineMeta span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.sectionJumpGrid strong,
+.pathCard strong {
+  display: block;
+  margin: 6px 0;
+  font-size: 1.08rem;
+}
+
+.featureCard p,
+.termCard p,
+.roadmapCard p {
+  margin-bottom: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.termCard strong {
+  color: var(--accent);
+}
+
+.roadmapGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.statusBadge {
+  width: fit-content;
+  border: 1px solid rgba(255, 203, 107, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 203, 107, 0.08);
+  color: #ffcb6b;
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 6px 9px;
+  text-transform: uppercase;
+}
+
+.timelineStack {
+  display: grid;
+  gap: 14px;
+}
+
+.timelineItem {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  padding: 16px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text);
+  text-align: left;
+}
+
+.timelineButton {
+  cursor: pointer;
+}
+
+.timelineMeta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.energyChart {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  min-height: 180px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.energyColumn {
+  flex: 1;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: center;
+  gap: 7px;
+}
+
+.energyBar {
+  width: 100%;
+  min-height: 8px;
+  border-radius: 999px 999px 6px 6px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+}
+
+.lowEnergy {
+  background: linear-gradient(180deg, var(--danger), rgba(255, 140, 140, 0.32));
+}
+
+.energyColumn span {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.cueList,
+.checklist,
+.lessonStack {
+  display: grid;
+  gap: 12px;
+}
+
+.cueItem {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text);
+  text-align: left;
+}
+
+.cueButton {
+  cursor: pointer;
+}
+
+.cueLabel,
+.stepNumber {
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #09111b;
+  font-weight: 950;
+}
+
+.progressCard {
+  position: sticky;
+  top: 96px;
+}
+
+.progressScore {
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+.checkItem {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--muted);
+  padding: 13px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.checkItem.complete {
+  color: var(--text);
+  border-color: rgba(140, 255, 210, 0.38);
+  background: rgba(140, 255, 210, 0.08);
+}
+
+.checkItem:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.miniMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.lessonStep {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+}
+
+.diagram {
+  overflow-x: auto;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--accent);
+  line-height: 1.55;
+  font-size: 0.92rem;
+}
+
+.conceptGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.82fr);
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 18px;
+}
+
+.conceptList {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.conceptList div {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.conceptList dt {
+  margin-bottom: 4px;
+}
+
+.conceptList dd {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.rhythmDiagram {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  min-height: 100%;
+  white-space: pre;
+}
+
+.nowMapCard strong {
+  color: var(--text);
+}
+
+.challengeBox {
+  padding: 14px;
+  border: 1px solid rgba(140, 255, 210, 0.3);
+  background: rgba(140, 255, 210, 0.08);
+  border-radius: 16px;
+  color: var(--text);
+}
+
+.deckMockup,
+.miniDaw,
+.theoryBoard {
+  display: grid;
+  gap: 12px;
+}
+
+.deckGrid {
+  display: grid;
+  grid-template-columns: 1fr 0.75fr 1fr;
+  gap: 12px;
+}
+
+.deck,
+.mixer,
+.trackLane,
+.theoryCard {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.jog {
+  width: 120px;
+  height: 120px;
+  border-radius: 999px;
+  margin: 18px auto;
+  border: 14px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 0 0 3px rgba(140, 255, 210, 0.35);
+}
+
+.eqRow,
+.faderRow {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.eqKnob {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.eqKnob div,
+.faderRow div,
+.arrangementBlock {
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.trackLane {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.arrangementGrid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+}
+
+.arrangementBlock.low {
+  opacity: 0.28;
+}
+
+@media (max-width: 920px) {
+  .hero,
+  .xrayHero,
+  .djHero,
+  .produceHero,
+  .theoryHero,
+  .playHero,
+  .improvHero,
+  .dashboardHero,
+  .gridTwo,
+  .deckGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .xrayHeroStats {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .conceptGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .phraseGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tensionFlow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rhythmPatternGrid,
+  .performanceStep,
+  .motifControls,
+  .dashboardPathGrid,
+  .masteryMomentGrid,
+  .roadmapGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .progressCard {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  main {
+    width: min(100% - 20px, 1180px);
+    padding-top: 10px;
+  }
+
+  .topNav {
+    border-radius: 24px;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .topNav a {
+    flex: 1 1 calc(50% - 8px);
+    padding: 10px 8px;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 13vw, 3.1rem);
+    line-height: 0.96;
+  }
+
+  .xrayHero,
+  .djHero,
+  .produceHero,
+  .theoryHero,
+  .playHero,
+  .improvHero,
+  .dashboardHero,
+  .warningCallout,
+  .card {
+    border-radius: 22px;
+  }
+
+  .xrayHeroText,
+  .djHeroText,
+  .produceHeroText,
+  .theoryHeroText {
+    padding: 24px;
+  }
+
+  .playHeroText {
+    padding: 24px;
+  }
+
+  .improvHeroText {
+    padding: 24px;
+  }
+
+  .dashboardHeroText {
+    padding: 24px;
+  }
+
+  .heroLead,
+  .masteryCallout strong,
+  .masteryCallout p,
+  .mutedText {
+    overflow-wrap: anywhere;
+  }
+
+  .heroActions .primaryButton,
+  .heroActions .secondaryButton {
+    width: 100%;
+  }
+
+  .sectionJumpGrid,
+  .pathGrid,
+  .featureGrid,
+  .phraseGrid,
+  .virtualMixerDecks,
+  .layerControls,
+  .theoryTermGrid,
+  .futureUnlockList,
+  .futureUnlockGrid,
+  .termGrid,
+  .roadmapGrid,
+  .musicianMapGrid,
+  .pulseStatsGrid,
+  .rhythmPatternGrid,
+  .motifGrid,
+  .motifReadout,
+  .motifControls,
+  .callResponseGrid,
+  .improvRuleGrid,
+  .dashboardPathGrid,
+  .masteryMomentGrid,
+  .tensionFlow,
+  .transportRow,
+  .trackLane,
+  .mixerSlider {
+    grid-template-columns: 1fr;
+  }
+
+  .sectionCardTop,
+  .layerCardHeader {
+    display: grid;
+  }
+
+  .mixerSlider strong {
+    text-align: left;
+  }
+
+  .lessonStep {
+    grid-template-columns: 1fr;
+  }
+
+  .performanceStep .secondaryButton {
+    width: 100%;
+  }
+}
